@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Number</title>
+  <link rel="stylesheet" href="https://use.typekit.net/nac7fkx.css">
+  <link rel="stylesheet" href="webfinal.css">
+</head>
+<body>
+  <main class="phone-layout">
+    <section class="phone-panel" aria-labelledby="phone-heading">
+      <h1 id="phone-heading">Phone Number</h1>
+      <button class="enter-button" id="enter-button" type="button">Enter</button>
+      <div class="drop-area" id="drop-area" role="group" aria-label="Digit stacking area">
+        <div class="digit-stack" id="digit-stack"></div>
+        <div class="stack-base" aria-hidden="true"></div>
+      </div>
+    </section>
+    <div class="digit-group digit-group--first">
+      <button class="digit" type="button" data-digit="1" draggable="true">1</button>
+      <button class="digit" type="button" data-digit="2" draggable="true">2</button>
+      <button class="digit" type="button" data-digit="3" draggable="true">3</button>
+      <button class="digit" type="button" data-digit="4" draggable="true">4</button>
+      <button class="digit" type="button" data-digit="5" draggable="true">5</button>
+    </div>
+    <div class="digit-group digit-group--second">
+      <button class="digit" type="button" data-digit="6" draggable="true">6</button>
+      <button class="digit" type="button" data-digit="7" draggable="true">7</button>
+      <button class="digit" type="button" data-digit="8" draggable="true">8</button>
+      <button class="digit" type="button" data-digit="9" draggable="true">9</button>
+      <button class="digit" type="button" data-digit="0" draggable="true">0</button>
+    </div>
+  </main>
+</body>
+</html>
