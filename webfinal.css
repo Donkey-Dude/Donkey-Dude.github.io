@@ -107,6 +107,7 @@ button:focus-visible {
   background: var(--color-accent);
   font-size: 1.25rem;
   line-height: 1;
+  pointer-events: none;
 }
 
 .stack-base {
