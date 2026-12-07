@@ -86,6 +86,9 @@ button:focus-visible {
   padding: var(--spacing-sm);
   border: 2px dashed var(--color-secondary);
   border-radius: 8px;
+  container-type: inline-size;
+  --stack-base-width: 4rem;
+  --sway-distance: calc((100cqw - var(--stack-base-width)) / 2);
 }
 
 .digit-stack {
@@ -110,12 +113,28 @@ button:focus-visible {
   pointer-events: none;
 }
 
+.stacked-digit.falling {
+  pointer-events: none;
+  animation: digit-fall 750ms cubic-bezier(0.45, 0, 0.9, 0.6) forwards;
+}
+
+@keyframes digit-fall {
+  from {
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+
+  to {
+    transform: translateX(-50%) translateY(120vh) rotate(25deg);
+  }
+}
+
 .stack-base {
   width: 4rem;
   height: 0.65rem;
   border: 2px solid var(--color-primary);
   border-radius: 4px;
   background: var(--color-secondary);
+  width: var(--stack-base-width);
 }
 
 .digit-group {
@@ -175,5 +194,72 @@ button:focus-visible {
 
   .digit-group--second {
     border-left: 2px solid var(--color-primary);
+  }
+}
+
+.digit-stack,
+.stack-base {
+  animation: stack-sway 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes stack-sway {
+  from {
+    transform: translateX(calc(-1 * var(--sway-distance)));
+  }
+
+  to {
+    transform: translateX(var(--sway-distance));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digit-stack,
+  .stack-base {
+    animation: none;
+  }
+}
+
+html { overflow-y: hidden; }
+
+.stacked-digit:not(.falling) {
+  animation: digit-appear 180ms ease-out both;
+}
+
+@keyframes digit-appear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.stacked-digit.falling.fall-left {
+  --tip-angle: -24deg;
+  --fall-angle: -65deg;
+  --fall-drift: -3rem;
+}
+
+.stacked-digit.falling.fall-right {
+  --tip-angle: 24deg;
+  --fall-angle: 65deg;
+  --fall-drift: 3rem;
+}
+
+.stacked-digit.falling.fall-left,
+.stacked-digit.falling.fall-right {
+  transform-origin: center bottom;
+  animation: digit-tip-and-fall 950ms ease-in forwards;
+}
+
+@keyframes digit-tip-and-fall {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+    animation-timing-function: ease-out;
+  }
+
+  30% {
+    transform: translateX(-50%) rotate(var(--tip-angle));
+  }
+
+  100% {
+    transform: translate(calc(-50% + var(--fall-drift)), 120vh)
+      rotate(var(--fall-angle));
   }
 }
