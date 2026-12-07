@@ -37,6 +37,9 @@ dropArea.addEventListener("drop", (event) => {
   }
   else{
     phone = tile.textContent + phone;};
+    if(phone.length == 4 || phone.length == 8){
+      phone = "-" + phone;
+    }
 });
 
 enterButton.addEventListener("click", () => {
